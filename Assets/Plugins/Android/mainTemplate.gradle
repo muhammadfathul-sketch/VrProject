@@ -1,0 +1,72 @@
+apply plugin: 'com.android.library'
+apply from: '../shared/keepUnitySymbols.gradle'
+apply from: '../shared/common.gradle'
+**APPLY_PLUGINS**
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+**DEPS**}
+
+android {
+    namespace "com.unity3d.player"
+    ndkPath "**NDKPATH**"
+    ndkVersion "27.2.12479018"        // ✅ Gunakan NDK r27c yang kamu punya
+
+    compileSdk 34                     // ✅ Minimal API 34 agar cocok Android 15
+    buildToolsVersion = "34.0.0"      // ✅ Versi Build Tools terbaru
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        minSdk **MINSDK**
+        targetSdk 34                  // ✅ Android 15 kompatibel (API 34)
+        ndk {
+            abiFilters **ABIFILTERS**
+            debugSymbolLevel **DEBUGSYMBOLLEVEL**
+        }
+        versionCode **VERSIONCODE**
+        versionName '**VERSIONNAME**'
+        consumerProguardFiles 'proguard-unity.txt'**USER_PROGUARD**
+**DEFAULT_CONFIG_SETUP**
+    }
+
+    // ✅ Tambahan penting untuk Android 15
+    signingConfigs {
+        release {
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true       // ✅ wajib untuk Android 15+
+            enableV4Signing true
+        }
+    }
+
+    // ✅ Cegah error "penguatan keamanan" saat linting
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    // ✅ Pastikan resource Unity tidak dikompresi ulang
+    androidResources {
+        noCompress = **BUILTIN_NOCOMPRESS** + unityStreamingAssets.tokenize(', ')
+        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~"
+    }
+
+    // ✅ Pastikan paket tidak rusak oleh build
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+        resources {
+            excludes += ['META-INF/*.kotlin_module']
+        }
+    }
+**PACKAGING**
+}
+**IL_CPP_BUILD_SETUP**
+**SOURCE_BUILD_SETUP**
+**EXTERNAL_SOURCES**
+

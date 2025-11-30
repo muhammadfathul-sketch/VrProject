@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.companyname.appname">
+
+    <!-- CAMERA wajib untuk Cardboard -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/app_icon">
+
+        <!-- Unity VR Camera usage -->
+        <meta-data
+            android:name="unity.camerausage"
+            android:value="Camera is required for VR head tracking." />
+
+        <!-- Hanya 1 activity launcher -->
+        <activity android:name="com.unity3d.player.UnityPlayerActivity"
+                  android:theme="@style/UnityThemeSelector"
+                  android:screenOrientation="portrait"
+                  android:launchMode="singleTask">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>
